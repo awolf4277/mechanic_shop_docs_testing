@@ -46,10 +46,16 @@ def create_app():
 
     # Register blueprints
     from .blueprints.inventory import inventory_bp
-    from .docs import docs_bp
+    # ⬇️ Import both the raw file-serving docs_bp and the Swagger-UI blueprint
+    from .docs import docs_bp, swaggerui_bp
+
     app.register_blueprint(inventory_bp)
+    # Serves /docs/swagger.yaml (the spec file)
     app.register_blueprint(docs_bp)
+    # Mounts Swagger-UI at /docs
+    app.register_blueprint(swaggerui_bp, url_prefix="/docs")
 
     with app.app_context():
         db.create_all()
     return app
+
